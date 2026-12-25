@@ -88,7 +88,7 @@ def hud(im, k, mode, play):
     head = Strip(358, 65, (10, 14, 19, 219))
     head.line([(1, 0), (1, 65)], yellow, 4)
     head.text(16, 27, "VIPER   /   Mons Mouton", 22, white, "bold")
-    label = "LROC NOBILE04   +   synthetic craters"
+    label = "LROC NOBILE04 + synthetic craters"
     head.text(16, 51, label, 16, quiet)
     place(im, head, 17, 16)
     card = Strip(333, 65, (10, 14, 19, 219))
@@ -97,10 +97,10 @@ def hud(im, k, mode, play):
     if mode == "HIGH":
         phase = "Lunar gravity   ·   1.62 m/s²"
     elif mode == "BOWL":
-        phase = "5.1 m diameter   ·   0.37 m depth"
+        phase = "5.1 m wide  ·  0.37 m deep"
     elif mode in ("FRONT", "SPH"):
         corner = "fz1" if mode == "FRONT" else "fz3"
-        phase = ("Replay" if t < 40 else "Second pass") + f"   ·   Vertical soil force   {round(d[corner])} N"
+        phase = ("Replay" if t < 40 else "Second pass") + f"  ·  Vertical load  {round(d[corner])} N"
     elif mode == "MAST" and t < 40:
         phase = "Crater crossing   /   Replay"
     elif mode == "TRAIL":
@@ -108,16 +108,16 @@ def hud(im, k, mode, play):
     elif mode == "MAST":
         phase = "Return to earlier tracks"
     elif mode == "TURN":
-        phase = "7.5 × 7.5 m moving terrain window"
+        phase = "7.5 × 7.5 m terrain window"
     elif mode == "CROSS" and check and t >= float(check["time_s"]):
-        phase = f"Restored tile   ·   {int(check['markers']) - int(check['mismatched_positions']):,} XYZ matches"
+        phase = f"Reload  ·  {int(check['markers']) - int(check['mismatched_positions']):,} matches"
     elif mode == "CROSS":
-        phase = "Approaching the outbound tracks"
+        phase = "Approaching earlier tracks"
     elif t < 65:
-        phase = "1,580 kg/m³   ·   46° friction   ·   900 Pa"
+        phase = "1,580 kg/m³  ·  46°  ·  900 Pa"
     else:
         phase = f"{int(d['disk_restores'])} tiles restored from disk"
-    card.text(14, 51, phase, 16, quiet)
+    card.text(14, 51, phase, 16, quiet, "norm")
     card.text(318, 27, str(play) + "×", 19, cyan, "mono", "rs")
     place(im, card, W - 350, 16)
     a = Strip(333, 59, (10, 14, 19, 200))
